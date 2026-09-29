@@ -19,7 +19,10 @@ build/
 # ===== ML SPECIFIC =====
 /data/
 /datasets/
-/models/
+/models/*
+# The trained risk model is committed so Render can deploy it without retraining
+!/models/risk_model.joblib
+!/models/metrics.json
 /outputs/
 /logs/
 mlruns/

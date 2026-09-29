@@ -1,0 +1,613 @@
+[
+  {
+    "code": "CSC 201",
+    "title": "Computer Programming II",
+    "units": 3,
+    "level": 200,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.62,
+    "class_median_weekly_clicks": 48,
+    "assessments": [
+      {
+        "id": "CSC201-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 3
+      },
+      {
+        "id": "CSC201-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 5
+      },
+      {
+        "id": "CSC201-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 7
+      },
+      {
+        "id": "CSC201-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 10
+      },
+      {
+        "id": "CSC201-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 12
+      }
+    ]
+  },
+  {
+    "code": "CSC 203",
+    "title": "Discrete Structures",
+    "units": 3,
+    "level": 200,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.48,
+    "class_median_weekly_clicks": 36,
+    "assessments": [
+      {
+        "id": "CSC203-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 4
+      },
+      {
+        "id": "CSC203-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 6
+      },
+      {
+        "id": "CSC203-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 8
+      },
+      {
+        "id": "CSC203-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 11
+      },
+      {
+        "id": "CSC203-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 13
+      }
+    ]
+  },
+  {
+    "code": "CSC 205",
+    "title": "Digital Logic Design",
+    "units": 3,
+    "level": 200,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.55,
+    "class_median_weekly_clicks": 32,
+    "assessments": [
+      {
+        "id": "CSC205-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 4
+      },
+      {
+        "id": "CSC205-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 6
+      },
+      {
+        "id": "CSC205-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 8
+      },
+      {
+        "id": "CSC205-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 11
+      },
+      {
+        "id": "CSC205-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 13
+      }
+    ]
+  },
+  {
+    "code": "MTH 201",
+    "title": "Linear Algebra I",
+    "units": 3,
+    "level": 200,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.42,
+    "class_median_weekly_clicks": 28,
+    "assessments": [
+      {
+        "id": "MTH201-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 3
+      },
+      {
+        "id": "MTH201-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 5
+      },
+      {
+        "id": "MTH201-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 7
+      },
+      {
+        "id": "MTH201-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 10
+      },
+      {
+        "id": "MTH201-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 12
+      }
+    ]
+  },
+  {
+    "code": "STA 201",
+    "title": "Statistics for Physical Sciences",
+    "units": 3,
+    "level": 200,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.58,
+    "class_median_weekly_clicks": 30,
+    "assessments": [
+      {
+        "id": "STA201-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 4
+      },
+      {
+        "id": "STA201-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 6
+      },
+      {
+        "id": "STA201-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 8
+      },
+      {
+        "id": "STA201-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 11
+      },
+      {
+        "id": "STA201-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 13
+      }
+    ]
+  },
+  {
+    "code": "GST 201",
+    "title": "Entrepreneurship Studies",
+    "units": 2,
+    "level": 200,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.72,
+    "class_median_weekly_clicks": 18,
+    "assessments": [
+      {
+        "id": "GST201-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 4
+      },
+      {
+        "id": "GST201-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 6
+      },
+      {
+        "id": "GST201-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 8
+      },
+      {
+        "id": "GST201-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 11
+      },
+      {
+        "id": "GST201-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 13
+      }
+    ]
+  },
+  {
+    "code": "CSC 301",
+    "title": "Data Structures and Algorithms",
+    "units": 3,
+    "level": 300,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.45,
+    "class_median_weekly_clicks": 52,
+    "assessments": [
+      {
+        "id": "CSC301-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 3
+      },
+      {
+        "id": "CSC301-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 5
+      },
+      {
+        "id": "CSC301-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 7
+      },
+      {
+        "id": "CSC301-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 10
+      },
+      {
+        "id": "CSC301-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 12
+      }
+    ]
+  },
+  {
+    "code": "CSC 303",
+    "title": "Operating Systems",
+    "units": 3,
+    "level": 300,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.52,
+    "class_median_weekly_clicks": 40,
+    "assessments": [
+      {
+        "id": "CSC303-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 4
+      },
+      {
+        "id": "CSC303-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 6
+      },
+      {
+        "id": "CSC303-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 8
+      },
+      {
+        "id": "CSC303-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 11
+      },
+      {
+        "id": "CSC303-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 13
+      }
+    ]
+  },
+  {
+    "code": "CSC 305",
+    "title": "Database Management Systems",
+    "units": 3,
+    "level": 300,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.6,
+    "class_median_weekly_clicks": 44,
+    "assessments": [
+      {
+        "id": "CSC305-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 4
+      },
+      {
+        "id": "CSC305-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 6
+      },
+      {
+        "id": "CSC305-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 8
+      },
+      {
+        "id": "CSC305-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 11
+      },
+      {
+        "id": "CSC305-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 13
+      }
+    ]
+  },
+  {
+    "code": "CSC 307",
+    "title": "Computer Networks",
+    "units": 3,
+    "level": 300,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.56,
+    "class_median_weekly_clicks": 34,
+    "assessments": [
+      {
+        "id": "CSC307-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 4
+      },
+      {
+        "id": "CSC307-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 6
+      },
+      {
+        "id": "CSC307-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 8
+      },
+      {
+        "id": "CSC307-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 11
+      },
+      {
+        "id": "CSC307-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 13
+      }
+    ]
+  },
+  {
+    "code": "CSC 309",
+    "title": "Software Engineering",
+    "units": 3,
+    "level": 300,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.66,
+    "class_median_weekly_clicks": 38,
+    "assessments": [
+      {
+        "id": "CSC309-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 3
+      },
+      {
+        "id": "CSC309-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 5
+      },
+      {
+        "id": "CSC309-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 7
+      },
+      {
+        "id": "CSC309-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 10
+      },
+      {
+        "id": "CSC309-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 12
+      }
+    ]
+  },
+  {
+    "code": "MTH 301",
+    "title": "Numerical Analysis",
+    "units": 3,
+    "level": 300,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.38,
+    "class_median_weekly_clicks": 26,
+    "assessments": [
+      {
+        "id": "MTH301-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 2
+      },
+      {
+        "id": "MTH301-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 4
+      },
+      {
+        "id": "MTH301-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 6
+      },
+      {
+        "id": "MTH301-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 9
+      },
+      {
+        "id": "MTH301-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 11
+      }
+    ]
+  },
+  {
+    "code": "GST 301",
+    "title": "Peace and Conflict Resolution",
+    "units": 2,
+    "level": 300,
+    "ca_max": 30,
+    "exam_max": 70,
+    "historical_pass_rate": 0.74,
+    "class_median_weekly_clicks": 16,
+    "assessments": [
+      {
+        "id": "GST301-A1",
+        "name": "Assignment 1",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 3
+      },
+      {
+        "id": "GST301-Q1",
+        "name": "Quiz 1",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 5
+      },
+      {
+        "id": "GST301-T1",
+        "name": "Test 1",
+        "type": "test",
+        "max": 10,
+        "due_week": 7
+      },
+      {
+        "id": "GST301-A2",
+        "name": "Assignment 2",
+        "type": "assignment",
+        "max": 5,
+        "due_week": 10
+      },
+      {
+        "id": "GST301-Q2",
+        "name": "Quiz 2",
+        "type": "quiz",
+        "max": 5,
+        "due_week": 12
+      }
+    ]
+  }
+]

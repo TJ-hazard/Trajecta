@@ -1,0 +1,152 @@
+{
+  "overall": {
+    "n": 31404,
+    "at_risk_rate": 0.407,
+    "auc": 0.839,
+    "brier": 0.156,
+    "recall_medium_or_high": 0.8,
+    "precision_medium_or_high": 0.635,
+    "recall_high": 0.567,
+    "precision_high": 0.807
+  },
+  "baseline_logistic_regression": {
+    "n": 31404,
+    "at_risk_rate": 0.407,
+    "auc": 0.815,
+    "brier": 0.169,
+    "recall_medium_or_high": 0.797,
+    "precision_medium_or_high": 0.606,
+    "recall_high": 0.471,
+    "precision_high": 0.81
+  },
+  "by_snapshot_day": {
+    "14": {
+      "n": 5624,
+      "at_risk_rate": 0.448,
+      "auc": 0.72,
+      "brier": 0.211,
+      "recall_medium_or_high": 0.839,
+      "precision_medium_or_high": 0.541,
+      "recall_high": 0.448,
+      "precision_high": 0.69
+    },
+    "30": {
+      "n": 5513,
+      "at_risk_rate": 0.437,
+      "auc": 0.777,
+      "brier": 0.186,
+      "recall_medium_or_high": 0.802,
+      "precision_medium_or_high": 0.586,
+      "recall_high": 0.494,
+      "precision_high": 0.78
+    },
+    "60": {
+      "n": 5303,
+      "at_risk_rate": 0.415,
+      "auc": 0.833,
+      "brier": 0.159,
+      "recall_medium_or_high": 0.78,
+      "precision_medium_or_high": 0.654,
+      "recall_high": 0.57,
+      "precision_high": 0.814
+    },
+    "90": {
+      "n": 5149,
+      "at_risk_rate": 0.398,
+      "auc": 0.858,
+      "brier": 0.143,
+      "recall_medium_or_high": 0.784,
+      "precision_medium_or_high": 0.681,
+      "recall_high": 0.605,
+      "precision_high": 0.832
+    },
+    "120": {
+      "n": 4976,
+      "at_risk_rate": 0.377,
+      "auc": 0.888,
+      "brier": 0.123,
+      "recall_medium_or_high": 0.789,
+      "precision_medium_or_high": 0.715,
+      "recall_high": 0.658,
+      "precision_high": 0.858
+    },
+    "150": {
+      "n": 4839,
+      "at_risk_rate": 0.359,
+      "auc": 0.914,
+      "brier": 0.104,
+      "recall_medium_or_high": 0.8,
+      "precision_medium_or_high": 0.748,
+      "recall_high": 0.693,
+      "precision_high": 0.89
+    }
+  },
+  "calibration": [
+    {
+      "predicted": 0.058,
+      "actual": 0.059,
+      "n": 4482
+    },
+    {
+      "predicted": 0.149,
+      "actual": 0.148,
+      "n": 5067
+    },
+    {
+      "predicted": 0.25,
+      "actual": 0.26,
+      "n": 4554
+    },
+    {
+      "predicted": 0.349,
+      "actual": 0.341,
+      "n": 3853
+    },
+    {
+      "predicted": 0.447,
+      "actual": 0.427,
+      "n": 2974
+    },
+    {
+      "predicted": 0.549,
+      "actual": 0.54,
+      "n": 2395
+    },
+    {
+      "predicted": 0.649,
+      "actual": 0.646,
+      "n": 1890
+    },
+    {
+      "predicted": 0.747,
+      "actual": 0.733,
+      "n": 1542
+    },
+    {
+      "predicted": 0.85,
+      "actual": 0.84,
+      "n": 1252
+    },
+    {
+      "predicted": 0.974,
+      "actual": 0.976,
+      "n": 3395
+    }
+  ],
+  "feature_importance": {
+    "submission_rate": 0.5034000277519226,
+    "score_avg": 0.4754999876022339,
+    "days_since_active": 0.3718999922275543,
+    "progress": 0.267300009727478,
+    "recent_clicks_rel": 0.2328999936580658,
+    "score_last": 0.16850000619888306,
+    "course_pass_rate": 0.16760000586509705,
+    "late_rate": 0.14569999277591705,
+    "clicks_rel": 0.10459999740123749,
+    "prev_attempts": 0.10300000011920929,
+    "score_min": 0.09939999878406525,
+    "active_day_rate": 0.09109999984502792,
+    "credit_load_rel": 0.06120000034570694,
+    "forum_active": 0.026599999517202377
+  }
+}
