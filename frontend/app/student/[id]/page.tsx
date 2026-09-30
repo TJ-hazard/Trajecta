@@ -11,8 +11,13 @@ export default function StudentDashboard() {
   return (
     <>
       <PageHeader
-        title={`Welcome back, ${first}`}
-        subtitle={`${p.student.matric_no} · ${p.student.level} Level ${p.student.department} · Week ${p.semester.current_week} of ${p.semester.total_weeks}`}
+        eyebrow={`Week ${p.semester.current_week} of ${p.semester.total_weeks} · ${p.semester.semester} Semester`}
+        title={
+          <>
+            Welcome back, <em className="accent-italic">{first}</em>
+          </>
+        }
+        subtitle={`${p.student.matric_no} · ${p.student.level} Level ${p.student.department}`}
       />
       <StudentOverview courseHref={(slug) => `/student/${id}/courses/${slug}`} />
     </>

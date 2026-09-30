@@ -13,7 +13,7 @@ import { useCourse, useStudentData } from "./StudentDataProvider";
 export default function CourseDetailView({ code }: { code: string }) {
   const { thresholds } = useStudentData();
   const c = useCourse(code);
-  if (!c) return <p className="text-text-secondary">Course not found.</p>;
+  if (!c) return <p className="text-ink-2">Course not found.</p>;
   const first = c.points[0]?.probability;
 
   return (
@@ -25,7 +25,7 @@ export default function CourseDetailView({ code }: { code: string }) {
               <p className="stat-label">Risk of failing or withdrawing</p>
               <p className="stat-value text-4xl mt-2">{pct(c.risk.probability)}</p>
               {first !== undefined && (
-                <p className="text-xs text-text-secondary mt-1">was {pct(first)} in week 1</p>
+                <p className="text-xs text-ink-2 mt-1">was {pct(first)} in week 1</p>
               )}
             </div>
             <RiskBadge level={c.risk.level} />

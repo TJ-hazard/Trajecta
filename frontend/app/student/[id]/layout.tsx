@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, BookOpen, FlaskConical, GraduationCap, LayoutDashboard } from "lucide-react";
+import { Bell, BookOpen, FlaskConical, LayoutDashboard } from "lucide-react";
 import { useParams } from "next/navigation";
 
 import AppShell from "@/components/shell/AppShell";
@@ -23,7 +23,11 @@ function StudentShell({ children }: { children: React.ReactNode }) {
   return (
     <AppShell
       semester={prediction.semester}
-      identity={{ name: prediction.student.name, role: `${prediction.student.level} Level · Student`, icon: GraduationCap }}
+      identity={{ name: prediction.student.name, role: `${prediction.student.level} Level · Student` }}
+      footer={{
+        title: `${prediction.courses.length} courses this semester`,
+        text: `${prediction.student.department} · ${prediction.semester.semester} Semester ${prediction.semester.session}`,
+      }}
       nav={[
         { href: base, label: "Dashboard", icon: LayoutDashboard, exact: true },
         { href: `${base}/courses`, label: "Courses", icon: BookOpen },

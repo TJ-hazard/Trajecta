@@ -5,9 +5,9 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BACKEND_DIR / "app" / "data"
 MODEL_PATH = BACKEND_DIR / "models" / "risk_model.joblib"
 
-# Frontends allowed to call the API: comma-separated, e.g. "https://acadex.vercel.app"
+# Frontends allowed to call the API: comma-separated, e.g. "https://trajecta.vercel.app"
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
-# Also allow Vercel preview deployments (e.g. https://acadex-git-branch-user.vercel.app) when set
+# Also allow Vercel preview deployments (e.g. https://trajecta-git-branch-user.vercel.app) when set
 CORS_ORIGIN_REGEX = os.getenv("CORS_ORIGIN_REGEX") or None
 
 # ── Mapping a semester onto the model's (OULAD) time scale ──

@@ -111,6 +111,11 @@ def report_for(student_id):
     return _with_status(r) if r else None
 
 
+def report_at_week(student, week):
+    """A student's report as it looked at the end of an earlier week."""
+    return _with_status(analyse([student], week=week)[0])
+
+
 def _with_status(report):
     report = copy.copy(report)
     report["alerts"] = [{**a, "status": store.alert_status.get(a["id"], "open")} for a in report["alerts"]]

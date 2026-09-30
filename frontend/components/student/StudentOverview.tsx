@@ -38,7 +38,7 @@ export default function StudentOverview({ courseHref, showAlerts = true }: Props
           value={
             <>
               {o.courses_at_risk}
-              <span className="text-text-muted text-lg"> / {p.courses.length}</span>
+              <span className="text-ink-3 text-lg"> / {p.courses.length}</span>
             </>
           }
           sub="Medium or high risk"
@@ -60,7 +60,7 @@ export default function StudentOverview({ courseHref, showAlerts = true }: Props
       </div>
 
       <section>
-        <h2 className="font-display font-semibold text-lg mb-4">This semester&apos;s courses</h2>
+        <h2 className="font-serif font-semibold text-lg mb-4">This semester&apos;s courses</h2>
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {[...p.courses]
             .sort((a, b) => b.risk.probability - a.risk.probability)
@@ -72,22 +72,22 @@ export default function StudentOverview({ courseHref, showAlerts = true }: Props
 
       <div className="grid lg:grid-cols-2 gap-6">
         <section className="card p-5">
-          <h2 className="font-display font-semibold">Risk over the semester</h2>
-          <p className="text-text-secondary text-xs mt-1">Predicted chance of failing or withdrawing, week by week</p>
+          <h2 className="font-serif font-semibold">Risk over the semester</h2>
+          <p className="text-ink-2 text-xs mt-1">Predicted chance of failing or withdrawing, week by week</p>
           <div className="mt-4">
             <MultiCourseTimeline timeline={timeline} thresholds={thresholds} />
           </div>
         </section>
         <section className="card p-5">
-          <h2 className="font-display font-semibold">CGPA trend</h2>
-          <p className="text-text-secondary text-xs mt-1">
+          <h2 className="font-serif font-semibold">CGPA trend</h2>
+          <p className="text-ink-2 text-xs mt-1">
             Past semesters, then this semester&apos;s projection (shaded range). Dashed line: 2.40 (Second Class
             Lower).
           </p>
           <div className="mt-4">
             <CgpaTrendChart history={detail.academic_record.semesters} projected={cg} />
           </div>
-          <p className="text-xs text-text-secondary mt-2">
+          <p className="text-xs text-ink-2 mt-2">
             Projected semester GPA {cgpa(p.projection.gpa.expected)} ({cgpa(p.projection.gpa.low)}–
             {cgpa(p.projection.gpa.high)})
           </p>
@@ -96,7 +96,7 @@ export default function StudentOverview({ courseHref, showAlerts = true }: Props
 
       {showAlerts && (
         <section>
-          <h2 className="font-display font-semibold text-lg mb-4">Open alerts</h2>
+          <h2 className="font-serif font-semibold text-lg mb-4">Open alerts</h2>
           {openAlerts.length ? (
             <div className="space-y-3">
               {openAlerts.map((a) => (
@@ -104,7 +104,7 @@ export default function StudentOverview({ courseHref, showAlerts = true }: Props
               ))}
             </div>
           ) : (
-            <p className="text-text-secondary text-sm">No open alerts.</p>
+            <p className="text-ink-2 text-sm">No open alerts.</p>
           )}
         </section>
       )}

@@ -1,5 +1,5 @@
 """
-Train the Acadex risk model: P(student fails or withdraws from a course).
+Train the Trajecta risk model: P(student fails or withdraws from a course).
 
 - Split by student, so no student appears in both training and test data.
 - XGBoost model, compared against a logistic-regression baseline.

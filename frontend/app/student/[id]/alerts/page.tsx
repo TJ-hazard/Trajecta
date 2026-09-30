@@ -12,6 +12,7 @@ export default function StudentAlerts() {
   return (
     <>
       <PageHeader
+        eyebrow="Needs attention"
         title="Alerts"
         subtitle={
           advisor
@@ -27,8 +28,8 @@ export default function StudentAlerts() {
         </div>
       ) : (
         <div className="card p-8 text-center max-w-md">
-          <p className="font-display font-semibold">No alerts</p>
-          <p className="text-text-secondary text-sm mt-1">Nothing needs attention right now. Keep it up.</p>
+          <p className="font-serif font-semibold">No alerts</p>
+          <p className="text-ink-2 text-sm mt-1">Nothing needs attention right now. Keep it up.</p>
         </div>
       )}
     </>

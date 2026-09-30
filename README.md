@@ -1,8 +1,8 @@
-# Acadex
+# Trajecta
 
 **Early warning and support for university students.**
 
-Acadex predicts each student's risk of failing or withdrawing from a course, using their
+Trajecta predicts each student's risk of failing or withdrawing from a course, using their
 coursework, submissions and online learning activity, and gives advisors what they need to
 step in early. Grades, GPA and CGPA are projected on the Nigerian 5.0 scale.
 
@@ -51,7 +51,7 @@ Predicted probabilities are well calibrated. Full results are in `backend/models
 ## Project structure
 
 ```
-acadex/
+trajecta/
 ├── backend/
 │   ├── app/            FastAPI app: routers, services (predictor, projection, rules, store), demo data
 │   ├── ml/             prepare_data.py, train.py: build features from OULAD and train the model

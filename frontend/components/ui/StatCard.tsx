@@ -11,27 +11,21 @@ interface Props {
 
 export default function StatCard({ label, value, sub, icon: Icon, accent = false, trend }: Props) {
   return (
-    <div className={`card p-5 flex flex-col gap-3 ${accent ? "border-accent-blue/30 bg-accent-blue/5" : ""}`}>
+    <div className={`card px-5 py-[18px] flex flex-col ${accent ? "!bg-green-soft !border-[#CFE0D5]" : ""}`}>
       <div className="flex items-center justify-between">
         <span className="stat-label">{label}</span>
-        {Icon && (
-          <div className={`p-2 rounded-lg ${accent ? "bg-accent-blue/20" : "bg-bg-elevated"}`}>
-            <Icon size={14} className={accent ? "text-accent-blue" : "text-text-secondary"} />
-          </div>
-        )}
+        {Icon && <Icon size={15} className={accent ? "text-green" : "text-ink-3"} />}
       </div>
-      <div>
-        <div className="stat-value text-3xl">{value}</div>
-        {sub && (
-          <div
-            className={`text-xs font-mono mt-1 ${
-              trend === "up" ? "text-risk-low" : trend === "down" ? "text-risk-high" : "text-text-secondary"
-            }`}
-          >
-            {sub}
-          </div>
-        )}
-      </div>
+      <div className="stat-value text-[32px] leading-tight mt-2">{value}</div>
+      {sub && (
+        <div
+          className={`text-[12.5px] mt-1 ${
+            trend === "up" ? "text-risk-low" : trend === "down" ? "text-risk-high" : "text-ink-2"
+          }`}
+        >
+          {sub}
+        </div>
+      )}
     </div>
   );
 }

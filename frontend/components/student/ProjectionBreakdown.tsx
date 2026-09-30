@@ -17,7 +17,7 @@ export default function ProjectionBreakdown({ projection: p }: { projection: Cou
       <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
         <p>
           <span className="stat-value text-3xl">{p.grade.expected}</span>
-          <span className="text-text-secondary text-sm ml-2">
+          <span className="text-ink-2 text-sm ml-2">
             projected {p.score.expected.toFixed(0)}/100 (range {p.score.low.toFixed(0)}–{p.score.high.toFixed(0)},{" "}
             {p.grade.low}–{p.grade.high})
           </span>
@@ -29,20 +29,20 @@ export default function ProjectionBreakdown({ projection: p }: { projection: Cou
           {BANDS.map((b) => (
             <div
               key={b.grade}
-              className="h-full border-r border-bg-primary last:border-0 bg-bg-elevated"
+              className="h-full border-r border-cream last:border-0 bg-sand"
               style={{ width: `${b.to - b.from}%` }}
             />
           ))}
         </div>
         <div
-          className="absolute top-0 h-3 rounded-full bg-accent-blue/40"
+          className="absolute top-0 h-3 rounded-full bg-green/40"
           style={{ left: `${p.score.low}%`, width: `${Math.max(1, p.score.high - p.score.low)}%` }}
         />
         <div
-          className="absolute -top-1 h-5 w-1 rounded-full bg-accent-blue"
+          className="absolute -top-1 h-5 w-1 rounded-full bg-green"
           style={{ left: `calc(${p.score.expected}% - 2px)` }}
         />
-        <div className="flex text-[10px] text-text-muted font-mono mt-1.5">
+        <div className="flex text-[10px] text-ink-3 tabular-nums mt-1.5">
           {BANDS.map((b) => (
             <span key={b.grade} className="text-center" style={{ width: `${b.to - b.from}%` }}>
               {b.grade}
@@ -51,10 +51,10 @@ export default function ProjectionBreakdown({ projection: p }: { projection: Cou
         </div>
       </div>
 
-      <p className="text-sm text-text-secondary leading-relaxed">
-        Earned <span className="text-text-primary font-mono">{p.ca_earned}</span> of the{" "}
-        <span className="font-mono">{p.ca_assessed_max}</span> CA marks assessed so far ({p.current_rate_pct}%). The
-        remaining <span className="font-mono">{toCome}</span> marks (CA still to come plus the 70-mark exam) are
+      <p className="text-sm text-ink-2 leading-relaxed">
+        Earned <span className="text-ink tabular-nums">{p.ca_earned}</span> of the{" "}
+        <span className="tabular-nums">{p.ca_assessed_max}</span> CA marks assessed so far ({p.current_rate_pct}%). The
+        remaining <span className="tabular-nums">{toCome}</span> marks (CA still to come plus the 70-mark exam) are
         projected at that same rate, with a range of ±10 points.
       </p>
     </div>

@@ -15,7 +15,7 @@ export default function ReasonList({ risk }: { risk: CourseRisk }) {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-text-secondary">Nothing notable.</p>
+          <p className="text-sm text-ink-2">Nothing notable.</p>
         )}
       </div>
       <div>
@@ -30,7 +30,7 @@ export default function ReasonList({ risk }: { risk: CourseRisk }) {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-text-secondary">Nothing notable.</p>
+          <p className="text-sm text-ink-2">Nothing notable.</p>
         )}
       </div>
     </div>

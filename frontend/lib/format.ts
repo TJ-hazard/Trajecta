@@ -11,9 +11,9 @@ export const riskText: Record<RiskLevel, string> = {
 };
 
 export const riskHex: Record<RiskLevel, string> = {
-  low: "#22c55e",
-  medium: "#f59e0b",
-  high: "#ef4444",
+  low: "#2B7A78",
+  medium: "#B7791F",
+  high: "#B42318",
 };
 
 // Plain-English names for the model's inputs

@@ -54,9 +54,16 @@ def get_student(student_id: str):
 
 
 @router.get("/{student_id}/prediction")
-def get_prediction(student_id: str):
-    _get(student_id)
-    report = analysis.report_for(student_id)
+def get_prediction(
+    student_id: str,
+    week: Optional[int] = Query(None, ge=1, description="See the prediction as it was at the end of an earlier week"),
+):
+    student = _get(student_id)
+    current = store.semester["current_week"]
+    if week is not None and week > current:
+        raise HTTPException(422, f"week must be between 1 and {current}")
+    report = (analysis.report_at_week(student, week) if week and week != current
+              else analysis.report_for(student_id))
     return {
         "student": report["student"],
         "semester": report["semester"],

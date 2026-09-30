@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, LayoutDashboard, UserRound, Users } from "lucide-react";
+import { Bell, LayoutDashboard, Users } from "lucide-react";
 
 import { AdvisorProvider, useAdvisor } from "@/components/advisor/AdvisorContext";
 import AppShell from "@/components/shell/AppShell";
@@ -18,7 +18,11 @@ function AdvisorShell({ children }: { children: React.ReactNode }) {
   return (
     <AppShell
       semester={overview.semester}
-      identity={{ name: overview.advisor.name, role: overview.advisor.title, icon: UserRound }}
+      identity={{ name: overview.advisor.name, role: `${overview.advisor.title} · ${overview.advisor.department}` }}
+      footer={{
+        title: `${overview.totals.students} students`,
+        text: `${overview.advisor.department} · ${overview.semester.semester} Semester ${overview.semester.session}`,
+      }}
       nav={[
         { href: "/advisor", label: "Dashboard", icon: LayoutDashboard, exact: true },
         { href: "/advisor/students", label: "Students", icon: Users },

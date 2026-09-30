@@ -1,29 +1,40 @@
 @import "tailwindcss";
 
-/* Theme tokens — ported from the original tailwind.config.js */
+/* Theme tokens — warm, light editorial style */
 @theme {
-  --color-bg-primary: #0a0c14;
-  --color-bg-secondary: #0f1220;
-  --color-bg-card: #141828;
-  --color-bg-elevated: #1a2035;
-  --color-bg-border: #1e2640;
+  --color-cream: #fdfaf5;
+  --color-sand: #f5f0e8;
+  --color-surface: #ffffff;
+  --color-line: #e7e0d4;
+  --color-line-strong: #d9d0c1;
 
-  --color-accent-blue: #4f8ef7;
-  --color-accent-blue-dim: #3a6fd4;
-  --color-accent-cyan: #22d3ee;
-  --color-accent-purple: #a78bfa;
+  --color-ink: #12100e;
+  --color-ink-2: #6b6358;
+  --color-ink-3: #9a9184;
 
-  --color-risk-low: #22c55e;
-  --color-risk-medium: #f59e0b;
-  --color-risk-high: #ef4444;
+  --color-green: #3d6b4f;
+  --color-green-dark: #2f5640;
+  --color-green-soft: #e6efe9;
+  --color-green-light: #9fd3b4;
 
-  --color-text-primary: #e8ecf4;
-  --color-text-secondary: #8892a4;
-  --color-text-muted: #5b6579;
+  --color-navy: #1e3048;
+  --color-navy-2: #2a3f5c;
+  --color-navy-line: #34496a;
+  --color-navy-text: #a9b6c8;
 
-  --font-display: var(--font-syne), sans-serif;
-  --font-body: var(--font-dm-sans), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
+  --color-teal: #2b7a78;
+  --color-plum: #8e4e7a;
+  --color-gold: #c8963e;
+
+  --color-risk-low: #2b7a78;
+  --color-risk-low-soft: #e3f1f0;
+  --color-risk-medium: #b7791f;
+  --color-risk-medium-soft: #fdf3e1;
+  --color-risk-high: #b42318;
+  --color-risk-high-soft: #fdecea;
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
   --animate-slide-up: slideUp 0.4s ease forwards;
   --animate-fade-in: fadeIn 0.5s ease forwards;
@@ -43,52 +54,73 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-bg-primary text-text-primary font-body antialiased;
+    @apply bg-cream text-ink font-sans antialiased;
+    font-variant-numeric: tabular-nums;
   }
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: #0f1220; }
-  ::-webkit-scrollbar-thumb { background: #1e2640; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #4f8ef7; }
+  h1, h2, h3 {
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: #cfe0d5;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #f5f0e8; }
+  ::-webkit-scrollbar-thumb { background: #d9d0c1; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3d6b4f; }
 }
 
 @layer components {
-  .bg-grid-pattern {
-    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234f8ef7' fill-opacity='0.03'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  }
   .card {
-    @apply bg-bg-card border border-bg-border rounded-xl;
+    @apply bg-surface border border-line rounded-[14px] shadow-[0_1px_2px_rgba(18,16,14,0.04)];
   }
   .card-elevated {
-    @apply bg-bg-elevated border border-bg-border rounded-xl;
+    @apply bg-sand border border-line rounded-xl;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-accent-blue hover:bg-accent-blue-dim text-white font-display font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 text-sm;
+    @apply inline-flex items-center justify-center gap-2 bg-green hover:bg-green-dark text-white font-semibold px-5 py-2.5 rounded-lg transition-colors duration-150 text-sm;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 border border-bg-border hover:border-accent-blue text-text-secondary hover:text-text-primary px-5 py-2.5 rounded-lg transition-all duration-200 text-sm;
+    @apply inline-flex items-center justify-center gap-2 border border-line-strong bg-surface hover:border-green text-ink-2 hover:text-ink px-5 py-2.5 rounded-lg transition-colors duration-150 text-sm;
+  }
+  .btn-link {
+    @apply inline-flex items-center gap-1.5 text-ink font-medium hover:text-green transition-colors text-sm;
+  }
+  .chip {
+    @apply inline-block text-[11px] px-2.5 py-0.5 rounded-full border border-line-strong text-ink-2 bg-surface;
   }
   .risk-badge {
-    @apply inline-flex items-center whitespace-nowrap border text-xs font-mono px-2.5 py-1 rounded-full uppercase;
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap text-[10.5px] font-bold tracking-[0.06em] px-2.5 py-1 rounded-full uppercase;
+  }
+  .risk-badge::before {
+    content: "";
+    @apply w-1.5 h-1.5 rounded-full bg-current;
   }
   .risk-badge-low {
-    @apply bg-risk-low/10 text-risk-low border-risk-low/20;
+    @apply bg-risk-low-soft text-risk-low;
   }
   .risk-badge-medium {
-    @apply bg-risk-medium/10 text-risk-medium border-risk-medium/20;
+    @apply bg-risk-medium-soft text-risk-medium;
   }
   .risk-badge-high {
-    @apply bg-risk-high/10 text-risk-high border-risk-high/20;
+    @apply bg-risk-high-soft text-risk-high;
   }
   .stat-label {
-    @apply text-text-secondary text-xs font-mono uppercase tracking-widest;
+    @apply text-ink-3 text-[11px] font-semibold uppercase tracking-[0.12em];
   }
   .stat-value {
-    @apply text-text-primary font-display font-bold;
+    @apply text-ink font-serif font-bold;
   }
-  .section-eyebrow {
-    @apply text-accent-blue text-xs font-mono uppercase tracking-[0.2em];
+  .eyebrow {
+    @apply text-green text-[11px] font-semibold uppercase tracking-[0.18em];
   }
   .section-title {
-    @apply font-display font-bold text-3xl md:text-4xl tracking-tight text-text-primary;
+    @apply font-serif font-extrabold text-3xl md:text-[42px] leading-[1.12] tracking-tight text-ink;
+  }
+  /* The signature green italic phrase in headlines */
+  .accent-italic {
+    @apply text-green italic font-semibold;
+  }
+  .field {
+    @apply w-full bg-surface border border-line-strong rounded-lg px-3 py-2 text-sm outline-none focus:border-green focus:ring-2 focus:ring-green/15 placeholder:text-ink-3;
   }
 }

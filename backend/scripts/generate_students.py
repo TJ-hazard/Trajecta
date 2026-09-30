@@ -1,5 +1,5 @@
 """
-Generate the Acadex demo data: a course catalogue and 30 sample students.
+Generate the Trajecta demo data: a course catalogue and 30 sample students.
 
 Output is deterministic (fixed seed) and committed to the repo:
     app/data/courses.json
@@ -31,7 +31,7 @@ ADVISOR = {
     "name": "Dr. Emeka Nwosu",
     "title": "Level Adviser",
     "department": "Computer Science",
-    "email": "e.nwosu@acadex.demo",
+    "email": "e.nwosu@trajecta.demo",
 }
 
 # ── Course catalogue ─────────────────────────────────────────

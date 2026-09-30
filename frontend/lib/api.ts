@@ -1,4 +1,4 @@
-// Typed client for the Acadex API. Works in both server and client components.
+// Typed client for the Trajecta API. Works in both server and client components.
 
 import type {
   Alert,
@@ -45,8 +45,9 @@ export const api = {
   students: (params: Record<string, string> = {}) =>
     apiFetch<StudentListResponse>(`/students?${new URLSearchParams(params)}`),
   student: (id: string) => apiFetch<StudentDetailResponse>(`/students/${id}`),
-  prediction: (id: string, init?: Parameters<typeof apiFetch>[1]) =>
-    apiFetch<PredictionResponse>(`/students/${id}/prediction`, init),
+  /** week: see the prediction as it was at the end of an earlier week */
+  prediction: (id: string, init?: Parameters<typeof apiFetch>[1], week?: number) =>
+    apiFetch<PredictionResponse>(`/students/${id}/prediction${week ? `?week=${week}` : ""}`, init),
   timeline: (id: string, init?: Parameters<typeof apiFetch>[1]) =>
     apiFetch<TimelineResponse>(`/students/${id}/timeline`, init),
   whatif: (id: string, changes: CourseChange[], signal?: AbortSignal) =>

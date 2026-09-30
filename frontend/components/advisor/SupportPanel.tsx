@@ -18,7 +18,7 @@ const TYPES: { value: InterventionType; label: string }[] = [
 ];
 const TYPE_LABEL = Object.fromEntries(TYPES.map((t) => [t.value, t.label]));
 
-const FIELD = "w-full card-elevated px-3 py-2 text-sm outline-none focus:border-accent-blue placeholder:text-text-muted";
+const FIELD = "field";
 
 // Advisor notes and planned interventions for one student (kept in the demo's memory).
 export default function SupportPanel({ focus }: { focus?: "note" | "intervention" }) {
@@ -68,8 +68,8 @@ export default function SupportPanel({ focus }: { focus?: "note" | "intervention
             if (note.trim()) save("note");
           }}
         >
-          <h3 className="flex items-center gap-2 font-display font-semibold">
-            <MessageSquarePlus size={16} className="text-accent-blue" /> Add a note
+          <h3 className="flex items-center gap-2 font-serif font-semibold">
+            <MessageSquarePlus size={16} className="text-green" /> Add a note
           </h3>
           <textarea
             value={note}
@@ -86,12 +86,12 @@ export default function SupportPanel({ focus }: { focus?: "note" | "intervention
 
         <div>
           <h3 className="stat-label mb-3">Notes ({notes.notes.length})</h3>
-          {notes.notes.length === 0 && <p className="text-sm text-text-secondary">No notes yet.</p>}
+          {notes.notes.length === 0 && <p className="text-sm text-ink-2">No notes yet.</p>}
           <ul className="space-y-3">
             {[...notes.notes].reverse().map((n) => (
               <li key={n.id} className="card p-4">
                 <p className="text-sm whitespace-pre-wrap">{n.text}</p>
-                <p className="text-xs text-text-muted font-mono mt-2">
+                <p className="text-xs text-ink-3 tabular-nums mt-2">
                   {n.author} · Week {n.week}
                 </p>
               </li>
@@ -108,8 +108,8 @@ export default function SupportPanel({ focus }: { focus?: "note" | "intervention
             if (form.title.trim()) save("intervention");
           }}
         >
-          <h3 className="flex items-center gap-2 font-display font-semibold">
-            <CalendarPlus size={16} className="text-accent-cyan" /> Plan an intervention
+          <h3 className="flex items-center gap-2 font-serif font-semibold">
+            <CalendarPlus size={16} className="text-teal" /> Plan an intervention
           </h3>
           <div className="grid sm:grid-cols-2 gap-3 mt-3">
             <select
@@ -167,17 +167,17 @@ export default function SupportPanel({ focus }: { focus?: "note" | "intervention
         <div>
           <h3 className="stat-label mb-3">Interventions ({interventions.interventions.length})</h3>
           {interventions.interventions.length === 0 && (
-            <p className="text-sm text-text-secondary">None planned yet.</p>
+            <p className="text-sm text-ink-2">None planned yet.</p>
           )}
           <ul className="space-y-3">
             {[...interventions.interventions].reverse().map((i) => (
               <li key={i.id} className="card p-4">
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-sm font-semibold">{i.title}</p>
-                  <span className="text-xs font-mono text-accent-cyan whitespace-nowrap">{TYPE_LABEL[i.type]}</span>
+                  <span className="text-xs tabular-nums text-teal whitespace-nowrap">{TYPE_LABEL[i.type]}</span>
                 </div>
-                {i.details && <p className="text-sm text-text-secondary mt-1">{i.details}</p>}
-                <p className="text-xs text-text-muted font-mono mt-2">
+                {i.details && <p className="text-sm text-ink-2 mt-1">{i.details}</p>}
+                <p className="text-xs text-ink-3 tabular-nums mt-2">
                   {i.course_code ?? "All courses"}
                   {i.scheduled_for && ` · ${i.scheduled_for.replace("T", " ")}`} · planned week {i.week}
                 </p>

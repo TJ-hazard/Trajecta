@@ -1,4 +1,4 @@
-// Types mirroring the Acadex FastAPI responses (backend/app).
+// Types mirroring the Trajecta FastAPI responses (backend/app).
 
 export type RiskLevel = "low" | "medium" | "high";
 export type Severity = "high" | "medium";

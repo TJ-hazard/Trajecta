@@ -16,13 +16,14 @@ export default function StudentCourse() {
 
   return (
     <>
-      <Link href={`/student/${id}/courses`} className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary mb-4">
+      <Link href={`/student/${id}/courses`} className="inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-ink mb-4">
         <ArrowLeft size={14} /> All courses
       </Link>
       {course ? (
         <>
           <PageHeader
-            title={`${course.code} · ${course.title}`}
+            eyebrow={course.code}
+            title={course.title}
             subtitle={`${course.units} units${course.attempt > 1 ? ` · attempt ${course.attempt}` : ""}`}
             action={
               <Link href={`/student/${id}/whatif`} className="btn-ghost">
@@ -33,7 +34,7 @@ export default function StudentCourse() {
           <CourseDetailView code={course.code} />
         </>
       ) : (
-        <p className="text-text-secondary">Course not found.</p>
+        <p className="text-ink-2">Course not found.</p>
       )}
     </>
   );

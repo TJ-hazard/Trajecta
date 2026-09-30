@@ -7,7 +7,8 @@ export default function StudentWhatIf() {
   return (
     <>
       <PageHeader
-        title="What-if analysis"
+        eyebrow="Plan ahead"
+        title={<>What <em className="accent-italic">if…?</em></>}
         subtitle="Try changes and see how your risk and projected grades would respond. Nothing here is saved."
       />
       <WhatIfPanel />

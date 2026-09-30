@@ -8,21 +8,21 @@ export default function ActivityChart({ weekly, median, height = 160 }: { weekly
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
-        <CartesianGrid stroke="#1e2640" strokeDasharray="3 3" vertical={false} />
-        <XAxis dataKey="week" tick={{ fill: "#8892a4", fontSize: 11 }} axisLine={false} tickLine={false} />
-        <YAxis tick={{ fill: "#8892a4", fontSize: 11 }} axisLine={false} tickLine={false} />
+        <CartesianGrid stroke="#EEE7DC" strokeDasharray="3 3" vertical={false} />
+        <XAxis dataKey="week" tick={{ fill: "#9A9184", fontSize: 11 }} axisLine={false} tickLine={false} />
+        <YAxis tick={{ fill: "#9A9184", fontSize: 11 }} axisLine={false} tickLine={false} />
         <Tooltip
-          cursor={{ fill: "#1a2035" }}
-          contentStyle={{ background: "#1a2035", border: "1px solid #1e2640", borderRadius: 8, fontSize: 12 }}
+          cursor={{ fill: "#F5F0E8" }}
+          contentStyle={{ background: "#FFFFFF", border: "1px solid #EEE7DC", borderRadius: 8, fontSize: 12 }}
           formatter={(v) => [v, "Activity"]}
         />
         <ReferenceLine
           y={median}
-          stroke="#8892a4"
+          stroke="#9A9184"
           strokeDasharray="4 4"
-          label={{ value: "class median", fill: "#8892a4", fontSize: 10, position: "insideTopRight" }}
+          label={{ value: "class median", fill: "#9A9184", fontSize: 10, position: "insideTopRight" }}
         />
-        <Bar dataKey="clicks" fill="#4f8ef7" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="clicks" fill="#3D6B4F" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );

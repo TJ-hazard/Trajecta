@@ -32,7 +32,7 @@ export default function AdvisorStudentPage() {
     <>
       <Link
         href="/advisor/students"
-        className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary mb-4"
+        className="inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-ink mb-4"
       >
         <ArrowLeft size={14} /> All students
       </Link>
@@ -55,6 +55,7 @@ function StudentDetail() {
   return (
     <>
       <PageHeader
+        eyebrow="Student profile"
         title={p.student.name}
         subtitle={
           <>
@@ -74,15 +75,15 @@ function StudentDetail() {
         }
       />
 
-      <div className="flex gap-1 border-b border-bg-border mb-6 overflow-x-auto">
+      <div className="flex gap-1 border-b border-line mb-6 overflow-x-auto">
         {TABS.map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
             className={`px-4 py-2.5 text-sm whitespace-nowrap border-b-2 -mb-px transition-colors ${
               tab === t.id
-                ? "border-accent-blue text-accent-blue"
-                : "border-transparent text-text-secondary hover:text-text-primary"
+                ? "border-green text-green"
+                : "border-transparent text-ink-2 hover:text-ink"
             }`}
           >
             {t.label}
@@ -105,7 +106,7 @@ function OverviewTab() {
     <div className="space-y-8">
       <StudentOverview />
       <section>
-        <h2 className="font-display font-semibold text-lg mb-4">Why each course is flagged</h2>
+        <h2 className="font-serif font-semibold text-lg mb-4">Why each course is flagged</h2>
         <div className="space-y-4">
           {[...prediction.courses]
             .filter((c) => c.risk.level !== "low")
@@ -113,17 +114,17 @@ function OverviewTab() {
             .map((c) => (
               <div key={c.code} className="card p-5">
                 <div className="flex items-center gap-3 mb-4">
-                  <p className="font-display font-semibold">
-                    {c.code} <span className="text-text-secondary font-normal text-sm">{c.title}</span>
+                  <p className="font-serif font-semibold">
+                    {c.code} <span className="text-ink-2 font-normal text-sm">{c.title}</span>
                   </p>
-                  <span className="font-mono text-sm ml-auto">{pct(c.risk.probability)}</span>
+                  <span className="tabular-nums text-sm ml-auto">{pct(c.risk.probability)}</span>
                   <RiskBadge level={c.risk.level} label={c.risk.level} />
                 </div>
                 <ReasonList risk={c.risk} />
               </div>
             ))}
           {prediction.overall_risk.courses_at_risk === 0 && (
-            <p className="text-sm text-text-secondary">No course is currently flagged.</p>
+            <p className="text-sm text-ink-2">No course is currently flagged.</p>
           )}
         </div>
       </section>
@@ -140,9 +141,9 @@ function CourseworkTab() {
         return (
           <details key={c.code} className="card p-5 group" open={pred.risk.level === "high"}>
             <summary className="flex items-center gap-3 cursor-pointer list-none">
-              <span className="font-display font-semibold">{c.code}</span>
-              <span className="text-text-secondary text-sm truncate">{c.title}</span>
-              <span className="ml-auto text-xs font-mono text-text-secondary whitespace-nowrap">
+              <span className="font-serif font-semibold">{c.code}</span>
+              <span className="text-ink-2 text-sm truncate">{c.title}</span>
+              <span className="ml-auto text-xs tabular-nums text-ink-2 whitespace-nowrap">
                 Projected {pred.projection.grade.expected} ({pred.projection.grade.low}–{pred.projection.grade.high})
               </span>
               <RiskBadge level={pred.risk.level} label={pred.risk.level} />
@@ -164,8 +165,8 @@ function EngagementTab() {
     <div className="grid lg:grid-cols-2 gap-4">
       {detail.courses.map((c) => (
         <section key={c.code} className="card p-5 space-y-5">
-          <p className="font-display font-semibold">
-            {c.code} <span className="text-text-secondary font-normal text-sm">{c.title}</span>
+          <p className="font-serif font-semibold">
+            {c.code} <span className="text-ink-2 font-normal text-sm">{c.title}</span>
           </p>
           <AttendanceMeter attendance={c.attendance} />
           <ActivitySummary activity={c.activity} />

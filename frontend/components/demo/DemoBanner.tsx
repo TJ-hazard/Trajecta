@@ -36,12 +36,12 @@ export default function DemoBanner({ session, semester, week, totalWeeks }: Prop
   };
 
   const viewing =
-    demo?.role === "student" ? `${demo.name} (student)` : demo?.role === "advisor" ? `${demo.name} (advisor)` : null;
+    demo?.role === "student" ? `${demo.name} (student)` : demo?.role === "advisor" ? `${demo.name} (adviser)` : null;
 
   return (
-    <div className="bg-accent-blue/10 border-b border-accent-blue/20 text-xs">
-      <div className="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-text-secondary">
-        <span className="inline-flex items-center gap-1.5 text-accent-blue font-mono uppercase tracking-wider">
+    <div className="bg-navy text-navy-text text-xs">
+      <div className="px-4 md:px-5 py-2 flex flex-wrap items-center gap-x-[18px] gap-y-1">
+        <span className="inline-flex items-center gap-1.5 text-green-light font-bold uppercase tracking-[0.12em] text-[11px]">
           <FlaskConical size={13} /> Demo mode
         </span>
         {week && (
@@ -51,17 +51,17 @@ export default function DemoBanner({ session, semester, week, totalWeeks }: Prop
         )}
         {viewing && (
           <span>
-            Viewing as: <span className="text-text-primary">{viewing}</span>
+            Viewing as <span className="text-white font-semibold">{viewing}</span>
           </span>
         )}
         <span className="ml-auto flex items-center gap-4">
-          <Link href="/demo" className="inline-flex items-center gap-1 hover:text-text-primary">
+          <Link href="/demo" className="inline-flex items-center gap-1 hover:text-white">
             <Users size={13} /> Switch role
           </Link>
-          <button onClick={reset} disabled={resetting} className="inline-flex items-center gap-1 hover:text-text-primary">
+          <button onClick={reset} disabled={resetting} className="inline-flex items-center gap-1 hover:text-white">
             <RotateCcw size={13} className={resetting ? "animate-spin" : ""} /> Reset demo
           </button>
-          <button onClick={leave} className="inline-flex items-center gap-1 hover:text-text-primary">
+          <button onClick={leave} className="inline-flex items-center gap-1 hover:text-white">
             <LogOut size={13} /> Exit
           </button>
         </span>

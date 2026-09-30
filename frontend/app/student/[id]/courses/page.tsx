@@ -20,15 +20,16 @@ export default function StudentCourses() {
   return (
     <>
       <PageHeader
-        title="My courses"
+        eyebrow="This semester"
+        title={<>My <em className="accent-italic">courses</em></>}
         subtitle={`${detail.semester.units} units this semester · select a course for the full picture`}
       />
       <div className="card overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-bg-elevated text-text-secondary text-left">
+          <thead className="bg-sand text-ink-2 text-left">
             <tr>
               {["Course", "Units", "Risk", "Projected grade", "Coursework", "Attendance"].map((h) => (
-                <th key={h} className="font-mono text-xs uppercase tracking-wider px-5 py-3 whitespace-nowrap">
+                <th key={h} className="tabular-nums text-xs uppercase tracking-wider px-5 py-3 whitespace-nowrap">
                   {h}
                 </th>
               ))}
@@ -36,30 +37,30 @@ export default function StudentCourses() {
           </thead>
           <tbody>
             {rows.map((c) => (
-              <tr key={c.code} className="border-t border-bg-border hover:bg-bg-elevated/60">
+              <tr key={c.code} className="border-t border-line hover:bg-sand/60">
                 <td className="px-5 py-3">
-                  <Link href={`/student/${id}/courses/${courseSlug(c.code)}`} className="hover:text-accent-blue">
-                    <span className="font-display font-semibold">{c.code}</span>
-                    <span className="block text-text-secondary text-xs">{c.title}</span>
+                  <Link href={`/student/${id}/courses/${courseSlug(c.code)}`} className="hover:text-green">
+                    <span className="font-serif font-semibold">{c.code}</span>
+                    <span className="block text-ink-2 text-xs">{c.title}</span>
                   </Link>
                 </td>
-                <td className="px-5 py-3 font-mono">{c.units}</td>
+                <td className="px-5 py-3 tabular-nums">{c.units}</td>
                 <td className="px-5 py-3">
                   <span className="flex items-center gap-2">
-                    <span className="font-mono w-10">{pct(c.risk.probability)}</span>
+                    <span className="tabular-nums w-10">{pct(c.risk.probability)}</span>
                     <RiskBadge level={c.risk.level} label={c.risk.level} />
                   </span>
                 </td>
-                <td className="px-5 py-3 font-mono">
+                <td className="px-5 py-3 tabular-nums">
                   {c.projection.grade.expected}{" "}
-                  <span className="text-text-muted">
+                  <span className="text-ink-3">
                     ({c.projection.grade.low}–{c.projection.grade.high})
                   </span>
                 </td>
-                <td className="px-5 py-3 font-mono">
+                <td className="px-5 py-3 tabular-nums">
                   {c.done}/{c.due} submitted
                 </td>
-                <td className="px-5 py-3 font-mono">{c.attendance.rate.toFixed(0)}%</td>
+                <td className="px-5 py-3 tabular-nums">{c.attendance.rate.toFixed(0)}%</td>
               </tr>
             ))}
           </tbody>

@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useSyncExternalStore } from "re
 
 export type DemoSession = { role: "student"; studentId: string; name: string } | { role: "advisor"; name: string };
 
-const KEY = "acadex-demo";
+const KEY = "trajecta-demo";
 const listeners = new Set<() => void>();
 
 // Remembered for this browser tab only (sessionStorage), so each visit starts fresh.

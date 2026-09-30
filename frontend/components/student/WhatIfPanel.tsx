@@ -100,18 +100,18 @@ export default function WhatIfPanel() {
               onClick={() => setSelected(c.code)}
               className={`px-3 py-1.5 rounded-lg text-sm border transition-colors ${
                 c.code === selected
-                  ? "border-accent-blue text-accent-blue bg-accent-blue/10"
-                  : "border-bg-border text-text-secondary hover:text-text-primary"
+                  ? "border-green text-green bg-green/10"
+                  : "border-line text-ink-2 hover:text-ink"
               }`}
             >
               {c.code}
-              {changes.some((ch) => ch.code === c.code) && <span className="ml-1.5 text-accent-cyan">•</span>}
+              {changes.some((ch) => ch.code === c.code) && <span className="ml-1.5 text-teal">•</span>}
             </button>
           ))}
         </div>
 
-        <h3 className="font-display font-semibold mt-6">Coursework</h3>
-        {editable.length === 0 && <p className="text-sm text-text-secondary mt-2">All coursework is submitted.</p>}
+        <h3 className="font-serif font-semibold mt-6">Coursework</h3>
+        {editable.length === 0 && <p className="text-sm text-ink-2 mt-2">All coursework is submitted.</p>}
         <ul className="mt-3 space-y-4">
           {editable.map((a) => {
             const value = e.scores[a.id];
@@ -128,14 +128,14 @@ export default function WhatIfPanel() {
                         // Start a newly included item at 70% of its marks
                         update({ scores: ev.target.checked ? { ...rest, [a.id]: Math.round(a.max * 1.4) / 2 } : rest });
                       }}
-                      className="accent-accent-blue"
+                      className="accent-green"
                     />
                     {a.name}
-                    <span className={`text-xs ${a.status === "missed" ? "text-risk-high" : "text-text-muted"}`}>
+                    <span className={`text-xs ${a.status === "missed" ? "text-risk-high" : "text-ink-3"}`}>
                       {a.status === "missed" ? `missed (due week ${a.due_week})` : `due week ${a.due_week}`}
                     </span>
                   </span>
-                  <span className="font-mono text-xs">{on ? `${value}/${a.max}` : "—"}</span>
+                  <span className="tabular-nums text-xs">{on ? `${value}/${a.max}` : "—"}</span>
                 </label>
                 {on && (
                   <input
@@ -145,7 +145,7 @@ export default function WhatIfPanel() {
                     step={0.5}
                     value={value}
                     onChange={(ev) => update({ scores: { ...e.scores, [a.id]: Number(ev.target.value) } })}
-                    className="w-full mt-2 accent-accent-blue"
+                    className="w-full mt-2 accent-green"
                   />
                 )}
               </li>
@@ -153,12 +153,12 @@ export default function WhatIfPanel() {
           })}
         </ul>
         {editable.some((a) => a.status === "upcoming") && (
-          <p className="text-xs text-text-muted mt-3">
+          <p className="text-xs text-ink-3 mt-3">
             Upcoming work only changes the grade projection; the risk model only sees what has happened so far.
           </p>
         )}
 
-        <h3 className="font-display font-semibold mt-6">Attendance</h3>
+        <h3 className="font-serif font-semibold mt-6">Attendance</h3>
         <Slider
           value={e.attendance ?? d.attendance}
           min={0}
@@ -167,9 +167,9 @@ export default function WhatIfPanel() {
           baseline={`now ${d.attendance}%`}
           onChange={(v) => update({ attendance: v })}
         />
-        <p className="text-xs text-text-muted mt-1">Attendance drives alerts; it is not a model input.</p>
+        <p className="text-xs text-ink-3 mt-1">Attendance drives alerts; it is not a model input.</p>
 
-        <h3 className="font-display font-semibold mt-6">Online activity (last {RECENT_WEEKS} weeks, per week)</h3>
+        <h3 className="font-serif font-semibold mt-6">Online activity (last {RECENT_WEEKS} weeks, per week)</h3>
         <Slider
           value={e.clicks ?? d.clicks}
           min={0}
@@ -184,7 +184,7 @@ export default function WhatIfPanel() {
             type="checkbox"
             checked={e.forum ?? d.forum}
             onChange={(ev) => update({ forum: ev.target.checked })}
-            className="accent-accent-blue"
+            className="accent-green"
           />
           Takes part in the course forum
         </label>
@@ -201,11 +201,11 @@ export default function WhatIfPanel() {
       {/* Results */}
       <section className="card p-5 h-fit lg:sticky lg:top-6">
         <div className="flex items-center justify-between">
-          <h3 className="font-display font-semibold">Result</h3>
-          {pending && <LoaderCircle size={16} className="animate-spin text-accent-blue" />}
+          <h3 className="font-serif font-semibold">Result</h3>
+          {pending && <LoaderCircle size={16} className="animate-spin text-green" />}
         </div>
         {!changes.length && (
-          <p className="text-sm text-text-secondary mt-3">
+          <p className="text-sm text-ink-2 mt-3">
             Adjust coursework, attendance or online activity on the left to see how the prediction and projected
             grades would change.
           </p>
@@ -218,21 +218,21 @@ export default function WhatIfPanel() {
                 .filter((c) => changes.some((ch) => ch.code === c.code))
                 .map((c) => (
                   <li key={c.code} className="card-elevated p-4">
-                    <p className="font-display font-semibold">{c.code}</p>
+                    <p className="font-serif font-semibold">{c.code}</p>
                     <div className="flex items-center gap-2 mt-2 text-sm">
-                      <span className="text-text-secondary w-24">Risk</span>
-                      <span className="font-mono">{pct(c.risk_before)}</span>
-                      <ArrowRight size={14} className="text-text-muted" />
-                      <span className="font-mono font-semibold">{pct(c.risk_after)}</span>
+                      <span className="text-ink-2 w-24">Risk</span>
+                      <span className="tabular-nums">{pct(c.risk_before)}</span>
+                      <ArrowRight size={14} className="text-ink-3" />
+                      <span className="tabular-nums font-semibold">{pct(c.risk_after)}</span>
                       <RiskBadge level={c.level_after} label={c.level_after} />
                     </div>
                     <div className="flex items-center gap-2 mt-2 text-sm">
-                      <span className="text-text-secondary w-24">Grade</span>
-                      <span className="font-mono">
+                      <span className="text-ink-2 w-24">Grade</span>
+                      <span className="tabular-nums">
                         {c.grade_before} ({c.score_before.toFixed(0)})
                       </span>
-                      <ArrowRight size={14} className="text-text-muted" />
-                      <span className="font-mono font-semibold">
+                      <ArrowRight size={14} className="text-ink-3" />
+                      <span className="tabular-nums font-semibold">
                         {c.grade_after} ({c.score_after.toFixed(0)})
                       </span>
                     </div>
@@ -262,8 +262,8 @@ function Slider(props: {
   return (
     <div className="mt-2">
       <div className="flex justify-between text-sm">
-        <span className="font-mono">{props.format(props.value)}</span>
-        <span className="text-text-muted text-xs">{props.baseline}</span>
+        <span className="tabular-nums">{props.format(props.value)}</span>
+        <span className="text-ink-3 text-xs">{props.baseline}</span>
       </div>
       <input
         type="range"
@@ -271,7 +271,7 @@ function Slider(props: {
         max={props.max}
         value={props.value}
         onChange={(ev) => props.onChange(Number(ev.target.value))}
-        className="w-full mt-2 accent-accent-blue"
+        className="w-full mt-2 accent-green"
       />
     </div>
   );
@@ -281,10 +281,10 @@ function Delta({ label, before, after }: { label: string; before: number; after:
   const diff = after - before;
   return (
     <div className="card-elevated p-3">
-      <dt className="text-text-muted text-[11px] font-mono uppercase tracking-wider">{label}</dt>
-      <dd className="font-mono mt-1">
+      <dt className="text-ink-3 text-[11px] tabular-nums uppercase tracking-wider">{label}</dt>
+      <dd className="tabular-nums mt-1">
         {cgpa(before)} → <span className="font-semibold">{cgpa(after)}</span>{" "}
-        <span className={diff > 0 ? "text-risk-low" : diff < 0 ? "text-risk-high" : "text-text-muted"}>
+        <span className={diff > 0 ? "text-risk-low" : diff < 0 ? "text-risk-high" : "text-ink-3"}>
           ({diff >= 0 ? "+" : ""}
           {diff.toFixed(2)})
         </span>

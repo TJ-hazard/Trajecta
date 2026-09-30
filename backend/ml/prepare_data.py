@@ -1,5 +1,5 @@
 """
-Build the training table for the Acadex risk model from OULAD.
+Build the training table for the Trajecta risk model from OULAD.
 
 Each row is one student in one course run, observed at a snapshot day
 (e.g. day 60). Features use ONLY information available on that day.
